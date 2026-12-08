@@ -113,6 +113,10 @@ class PkceAuthService(
 
         return when (val result = refreshTokens()) {
             is AuthResult.Success -> result.tokens.accessToken
+            // Сеть пропала или сервер входа не ответил — токены целы, вход не
+            // потерян. Отдаём исходную ошибку: «токена нет» звало бы человека
+            // входить заново, хотя достаточно дождаться интернета
+            is AuthResult.Failure -> (result.error as? PkceError.Unexpected)?.cause?.let { cause -> throw cause }
             else -> null
         }
     }

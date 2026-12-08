@@ -11,7 +11,11 @@ plugins {
 kotlin {
     android {
         namespace = "com.merseyside.pkce"
-        compileSdk = androidLibs.versions.compileSdk.get().toInt()
+        compileSdk {
+            version = release(androidLibs.versions.compileSdk.get().toInt()) {
+                minorApiLevel = androidLibs.versions.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = androidLibs.versions.compileMinSdk.get().toInt()
     }
 
