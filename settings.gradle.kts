@@ -30,7 +30,7 @@ dependencyResolutionManagement {
     }
 
     val group = "io.github.merseyside"
-    val catalogVersions = "1.8.43"
+    val catalogVersions = "1.8.44"
 
     versionCatalogs {
         create("common") { from("$group:catalog-version-common:$catalogVersions") }
